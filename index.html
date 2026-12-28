@@ -4,116 +4,96 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TECHSTORE | Eletrônicos Premium</title>
+<title>TECHSTORE | Eletrônicos</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#fafafa;color:#171717}
-header{background:white;padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee}
-.logo{font-size:25px;font-weight:800;letter-spacing:-1px}
-.logo span{color:#888}
-nav{display:flex;gap:25px}
-nav a{text-decoration:none;color:#333;font-size:14px}
-.hero{background:#101010;color:white;text-align:center;padding:85px 20px}
-.hero small{color:#aaa;letter-spacing:3px}
-.hero h1{font-size:clamp(38px,6vw,65px);margin:25px 0}
-.hero p{color:#bbb}
-.products{padding:70px 7%}
-.products h2{font-size:34px;margin-bottom:10px}
-.subtitle{color:#777;margin-bottom:35px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:22px}
-.card{background:white;border:1px solid #eaeaea;border-radius:18px;padding:22px;transition:.2s}
-.card:hover{transform:translateY(-5px);box-shadow:0 12px 30px #0001}
-.photo{height:190px;background:#f4f4f4;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:90px;margin-bottom:20px}
-.tag{display:inline-block;font-size:11px;background:#eee;padding:7px 10px;border-radius:20px;margin-bottom:12px}
-.tag.new{background:#e1f5e7;color:#176b35}
-.card h3{font-size:19px;margin-bottom:9px}
-.details{font-size:13px;color:#777;line-height:1.8}
-.price{font-size:26px;font-weight:800;margin:18px 0}
-.buy{display:block;background:#171717;color:white;text-align:center;padding:14px;border-radius:30px;text-decoration:none;font-weight:bold}
-.buy:hover{background:#444}
-.contact{text-align:center;padding:65px 20px;background:#eee}
-.contact h2{font-size:30px;margin-bottom:12px}
-.contact p{color:#666}
-.contact a{display:inline-block;margin-top:22px;background:#171717;color:white;padding:15px 25px;border-radius:30px;text-decoration:none}
-footer{background:#111;color:#aaa;text-align:center;padding:30px;font-size:13px}
-@media(max-width:600px){
-header{padding:18px 5%}
-nav{gap:12px}
-nav a{font-size:12px}
-.products{padding:45px 5%}
-}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f5f5f7;color:#1d1d1f}
+header{background:#111;color:white;padding:22px 7%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:800;letter-spacing:2px}
+header span{color:#aaa;font-size:13px}
+.hero{text-align:center;padding:65px 20px 45px;background:#fff}
+.hero h1{font-size:38px;margin-bottom:12px}
+.hero p{color:#666;font-size:16px}
+.container{max-width:1150px;margin:40px auto;padding:0 20px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.card{background:white;border-radius:18px;padding:18px;box-shadow:0 5px 20px #0000000a}
+.photo{height:230px;display:flex;align-items:center;justify-content:center;margin-bottom:15px;background:#f7f7f7;border-radius:12px}
+.photo img{width:100%;height:100%;object-fit:contain;border-radius:12px}
+.card h2{font-size:18px;margin-bottom:9px}
+.description{color:#777;font-size:14px;min-height:38px;line-height:1.5}
+.price{font-size:25px;font-weight:800;margin:17px 0}
+.condition{font-size:12px;color:#666;margin-bottom:15px}
+.buy{display:block;text-align:center;background:#111;color:white;text-decoration:none;padding:13px;border-radius:10px;font-weight:bold}
+.buy:hover{background:#333}
+footer{text-align:center;padding:35px 20px;color:#777;font-size:13px}
+@media(max-width:600px){.hero h1{font-size:29px}header{padding:18px 5%}}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">TECH<span>STORE.</span></div>
-<nav>
-<a href="#inicio">Início</a>
-<a href="#produtos">Produtos</a>
-<a href="#contato">Contato</a>
-</nav>
+  <div class="logo">TECHSTORE</div>
+  <span>TECNOLOGIA E QUALIDADE</span>
 </header>
 
-<section class="hero" id="inicio">
-<small>TECNOLOGIA • QUALIDADE • EXPERIÊNCIA</small>
-<h1>Seu próximo iPhone<br>está aqui.</h1>
-<p>Produtos selecionados e atendimento personalizado.</p>
+<section class="hero">
+  <h1>Seu próximo iPhone está aqui.</h1>
+  <p>Confira nossas ofertas e compre com atendimento direto pelo WhatsApp.</p>
 </section>
 
-<section class="products" id="produtos">
-<h2>Nossos iPhones</h2>
-<p class="subtitle">Confira nosso estoque disponível.</p>
+<main class="container">
+  <div class="products">
 
-<div class="grid">
+    <article class="card">
+      <div class="photo"><img src="IMG_3625.jpeg" alt="iPhone 18 Pro Max"></div>
+      <h2>iPhone 18 Pro Max</h2>
+      <p class="description">Novo, lacrado.</p>
+      <div class="price">R$ 9.400</div>
+      <p class="condition">Produto novo</p>
+      <a class="buy" href="https://wa.me/5596981145876?text=Tenho%20interesse%20no%20iPhone%2018%20Pro%20Max" target="_blank">Comprar pelo WhatsApp</a>
+    </article>
 
-<article class="card">
-<div class="photo">📱</div>
-<span class="tag new">NOVO • LACRADO</span>
-<h3>iPhone 18 Pro Max</h3>
-<p class="details">Produto novo<br>Caixa original lacrada</p>
-<div class="price">R$ 9.400,00</div>
-<a class="buy" href="https://wa.me/5596981145876?text=Ol%C3%A1!%20Tenho%20interesse%20no%20iPhone%2018%20Pro%20Max%20de%20R%24%209.400." target="_blank">Comprar pelo WhatsApp</a>
-</article>
+    <article class="card">
+      <div class="photo"><img src="IMG_3752.jpeg" alt="iPhone 17 Pro Max"></div>
+      <h2>iPhone 17 Pro Max</h2>
+      <p class="description">Azul, 256 GB, bateria 89%.</p>
+      <div class="price">R$ 7.200</div>
+      <p class="condition">Seminovo</p>
+      <a class="buy" href="https://wa.me/5596981145876?text=Tenho%20interesse%20no%20iPhone%2017%20Pro%20Max" target="_blank">Comprar pelo WhatsApp</a>
+    </article>
 
-<article class="card">
-<div class="photo">📱</div>
-<span class="tag">SEMINOVO</span>
-<h3>iPhone 16 Pro</h3>
-<p class="details">128 GB de armazenamento<br>Saúde da bateria: 81%</p>
-<div class="price">R$ 4.500,00</div>
-<a class="buy" href="https://wa.me/5596981145876?text=Ol%C3%A1!%20Tenho%20interesse%20no%20iPhone%2016%20Pro%20128GB%20de%20R%24%204.500." target="_blank">Comprar pelo WhatsApp</a>
-</article>
+    <article class="card">
+      <div class="photo"><img src="IMG_3623.jpeg" alt="iPhone 16 Pro"></div>
+      <h2>iPhone 16 Pro</h2>
+      <p class="description">128 GB, bateria 81%.</p>
+      <div class="price">R$ 4.500</div>
+      <p class="condition">Seminovo</p>
+      <a class="buy" href="https://wa.me/5596981145876?text=Tenho%20interesse%20no%20iPhone%2016%20Pro" target="_blank">Comprar pelo WhatsApp</a>
+    </article>
 
-<article class="card">
-<div class="photo">📱</div>
-<span class="tag">SEMINOVO</span>
-<h3>iPhone 14 Pro Max</h3>
-<p class="details">128 GB de armazenamento<br>Saúde da bateria: 82%</p>
-<div class="price">R$ 3.500,00</div>
-<a class="buy" href="https://wa.me/5596981145876?text=Ol%C3%A1!%20Tenho%20interesse%20no%20iPhone%2014%20Pro%20Max%20128GB%20de%20R%24%203.500." target="_blank">Comprar pelo WhatsApp</a>
-</article>
+    <article class="card">
+      <div class="photo"><img src="IMG_3514.jpeg" alt="iPhone 14 Pro Max"></div>
+      <h2>iPhone 14 Pro Max</h2>
+      <p class="description">128 GB, bateria 82%.</p>
+      <div class="price">R$ 3.500</div>
+      <p class="condition">Seminovo</p>
+      <a class="buy" href="https://wa.me/5596981145876?text=Tenho%20interesse%20no%20iPhone%2014%20Pro%20Max" target="_blank">Comprar pelo WhatsApp</a>
+    </article>
 
-<article class="card">
-<div class="photo">📱</div>
-<span class="tag">SEMINOVO</span>
-<h3>iPhone 11</h3>
-<p class="details">64 GB de armazenamento<br>Saúde da bateria: 75%</p>
-<div class="price">R$ 1.100,00</div>
-<a class="buy" href="https://wa.me/5596981145876?text=Ol%C3%A1!%20Tenho%20interesse%20no%20iPhone%2011%2064GB%20de%20R%24%201.100." target="_blank">Comprar pelo WhatsApp</a>
-</article>
+    <article class="card">
+      <div class="photo"><img src="IMG_3757.jpeg" alt="iPhone 11"></div>
+      <h2>iPhone 11</h2>
+      <p class="description">64 GB, bateria 75%.</p>
+      <div class="price">R$ 1.100</div>
+      <p class="condition">Seminovo</p>
+      <a class="buy" href="https://wa.me/5596981145876?text=Tenho%20interesse%20no%20iPhone%2011" target="_blank">Comprar pelo WhatsApp</a>
+    </article>
 
-</div>
-</section>
-
-<section class="contact" id="contato">
-<h2>Vamos conversar?</h2>
-<p>Fale com nossa equipe e consulte disponibilidade.</p>
-<a href="https://wa.me/5596981145876" target="_blank">Falar com a TECHSTORE</a>
-</section>
+  </div>
+</main>
 
 <footer>
-TECHSTORE © 2026 — Todos os direitos reservados.
+  TECHSTORE © 2026 — Todos os direitos reservados.
 </footer>
 
 </body>
