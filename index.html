@@ -38,6 +38,16 @@ footer{text-align:center;padding:27px 20px;background:#0b1220;color:#aeb9c8;font
 @media(max-width:600px){header{min-height:68px}.hero{padding:58px 18px 54px}.container{padding-top:34px;padding-bottom:42px}.products{gap:15px}.card{padding:14px;border-radius:15px}}
 @media(max-width:440px){header{min-height:0;flex-direction:column;justify-content:center;gap:7px;padding:14px 16px;text-align:center}.logo{font-size:22px;letter-spacing:2px}header span{font-size:10px;text-align:center}.hero h1{font-size:clamp(29px,8vw,36px);letter-spacing:-1px}.products{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+.catalog-tools{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(150px,1fr) minmax(150px,1fr);gap:12px;margin:0 0 14px}
+.catalog-tools input,.catalog-tools select{width:100%;min-width:0;padding:13px 14px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font:inherit;font-size:14px;outline:none}
+.catalog-tools input:focus,.catalog-tools select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #16a36a20}
+.catalog-count{color:var(--muted);font-size:13px;margin:0 0 18px}
+.empty-results{display:none;padding:28px 16px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #cbd5e1;border-radius:14px}
+.card[hidden]{display:none!important}
+@media(max-width:620px){.catalog-tools{grid-template-columns:1fr 1fr}.catalog-tools input{grid-column:1/-1}}
+@media(max-width:390px){.catalog-tools{grid-template-columns:1fr}.catalog-tools input{grid-column:auto}}
+
 </style>
 </head>
 <body>
@@ -58,6 +68,20 @@ footer{text-align:center;padding:27px 20px;background:#0b1220;color:#aeb9c8;font
     <h2>Ofertas em destaque</h2>
     <p>Encontre seu próximo aparelho e fale diretamente com a nossa equipe.</p>
   </div>
+
+  <div class="catalog-tools" role="search" aria-label="Pesquisar e filtrar produtos">
+    <input id="product-search" type="search" placeholder="Buscar modelo ou armazenamento..." aria-label="Buscar produtos">
+    <select id="model-filter" aria-label="Filtrar por modelo">
+      <option value="">Todos os modelos</option>
+    </select>
+    <select id="price-filter" aria-label="Filtrar por preço">
+      <option value="">Qualquer preço</option>
+      <option value="0-2000">Até R$ 2.000</option>
+      <option value="2000-5000">R$ 2.000 a R$ 5.000</option>
+      <option value="5000-999999">Acima de R$ 5.000</option>
+    </select>
+  </div>
+  <p class="catalog-count" id="catalog-count" aria-live="polite"></p>
   <div class="products">
 
     <article class="card">
@@ -106,11 +130,61 @@ footer{text-align:center;padding:27px 20px;background:#0b1220;color:#aeb9c8;font
     </article>
 
   </div>
+  <p class="empty-results" id="empty-results">Nenhum produto encontrado. Tente alterar a busca ou os filtros.</p>
 </main>
 
 <footer>
   TECHSTORE © 2026 — Todos os direitos reservados.
 </footer>
+
+
+<script>
+(() => {
+  const cards = [...document.querySelectorAll('.products .card')];
+  const search = document.getElementById('product-search');
+  const model = document.getElementById('model-filter');
+  const price = document.getElementById('price-filter');
+  const count = document.getElementById('catalog-count');
+  const empty = document.getElementById('empty-results');
+  if (!cards.length || !search || !model || !price || !count || !empty) return;
+
+  const names = [...new Set(cards.map(card => card.querySelector('h2')?.textContent.trim()).filter(Boolean))].sort();
+  names.forEach(name => {
+    const option = document.createElement('option');
+    option.value = name;
+    option.textContent = name;
+    model.appendChild(option);
+  });
+
+  function filterProducts() {
+    const term = search.value.trim().toLocaleLowerCase('pt-BR');
+    const selectedModel = model.value;
+    const [minPrice, maxPrice] = price.value ? price.value.split('-').map(Number) : [0, Infinity];
+    let visible = 0;
+
+    cards.forEach(card => {
+      const name = card.querySelector('h2')?.textContent.trim() || '';
+      const text = card.textContent.toLocaleLowerCase('pt-BR');
+      const rawPrice = card.querySelector('.price')?.textContent || '';
+      const numericPrice = Number(rawPrice.replace(/[^0-9]/g, ''));
+      const matches = (!term || text.includes(term))
+        && (!selectedModel || name === selectedModel)
+        && numericPrice >= minPrice
+        && numericPrice <= maxPrice;
+      card.hidden = !matches;
+      if (matches) visible++;
+    });
+
+    count.textContent = visible === 1 ? '1 produto encontrado' : visible + ' produtos encontrados';
+    empty.style.display = visible ? 'none' : 'block';
+  }
+
+  search.addEventListener('input', filterProducts);
+  model.addEventListener('change', filterProducts);
+  price.addEventListener('change', filterProducts);
+  filterProducts();
+})();
+</script>
 
 </body>
 </html>
