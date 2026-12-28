@@ -91,7 +91,7 @@ header span { color: #d1d9e6; font-size: 12px; font-weight: 700; letter-spacing:
 
 .catalog-tools {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(150px, 1fr) minmax(150px, 1fr);
+  grid-template-columns: minmax(190px, 1.5fr) repeat(3, minmax(145px, 1fr)) minmax(110px, auto);
   gap: 12px;
   margin: 0 0 14px;
 }
@@ -111,6 +111,21 @@ header span { color: #d1d9e6; font-size: 12px; font-weight: 700; letter-spacing:
 }
 .catalog-tools input:focus,
 .catalog-tools select:focus { border-color: var(--accent); }
+.clear-filters {
+  min-height: 46px;
+  padding: 10px 13px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #fff;
+  color: var(--accent-dark);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  white-space: nowrap;
+  transition: background .18s ease, border-color .18s ease;
+}
+.clear-filters:hover { border-color: #b9dfcc; background: #f0faf5; }
 .catalog-count { margin: 0 0 18px; color: var(--muted); font-size: 13px; }
 .empty-results { display: none; padding: 28px 16px; border: 1px dashed #cbd5e1; border-radius: 14px; background: #fff; color: var(--muted); text-align: center; }
 .card[hidden] { display: none !important; }
@@ -166,13 +181,17 @@ header span { color: #d1d9e6; font-size: 12px; font-weight: 700; letter-spacing:
 .buy:hover { transform: translateY(-1px); background: var(--accent-dark); }
 .buy:focus-visible,
 .catalog-tools input:focus-visible,
-.catalog-tools select:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.catalog-tools select:focus-visible,
+.clear-filters:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
 footer { padding: 27px 20px; background: #0b1220; color: #aeb9c8; font-size: 12px; line-height: 1.6; text-align: center; }
 
-@media (max-width: 620px) {
+@media (max-width: 860px) {
   .catalog-tools { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .catalog-tools input { grid-column: 1 / -1; }
+}
+@media (max-width: 620px) {
+  .catalog-tools { gap: 10px; }
 }
 @media (max-width: 600px) {
   header { min-height: 68px; }
@@ -191,6 +210,7 @@ footer { padding: 27px 20px; background: #0b1220; color: #aeb9c8; font-size: 12p
 @media (max-width: 390px) {
   .catalog-tools { grid-template-columns: minmax(0, 1fr); }
   .catalog-tools input { grid-column: auto; }
+  .clear-filters { white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -228,6 +248,12 @@ footer { padding: 27px 20px; background: #0b1220; color: #aeb9c8; font-size: 12p
       <option value="2000-5000">R$ 2.000 a R$ 5.000</option>
       <option value="5000-999999">Acima de R$ 5.000</option>
     </select>
+    <select id="sort-order" aria-label="Ordenar produtos">
+      <option value="original">Ordem original</option>
+      <option value="price-asc">Menor preço</option>
+      <option value="price-desc">Maior preço</option>
+    </select>
+    <button class="clear-filters" id="clear-filters" type="button">Limpar filtros</button>
   </div>
   <p class="catalog-count" id="catalog-count" aria-live="polite"></p>
   <div class="products">
@@ -292,11 +318,15 @@ footer { padding: 27px 20px; background: #0b1220; color: #aeb9c8; font-size: 12p
   const search = document.getElementById('product-search');
   const model = document.getElementById('model-filter');
   const price = document.getElementById('price-filter');
+  const sortOrder = document.getElementById('sort-order');
+  const clearFilters = document.getElementById('clear-filters');
+  const productList = document.querySelector('.products');
   const count = document.getElementById('catalog-count');
   const empty = document.getElementById('empty-results');
-  if (!cards.length || !search || !model || !price || !count || !empty) return;
+  if (!cards.length || !search || !model || !price || !sortOrder || !clearFilters || !productList || !count || !empty) return;
 
   const names = [...new Set(cards.map(card => card.querySelector('h2')?.textContent.trim()).filter(Boolean))].sort();
+  const originalPosition = new Map(cards.map((card, index) => [card, index]));
   names.forEach(name => {
     const option = document.createElement('option');
     option.value = name;
@@ -308,13 +338,21 @@ footer { padding: 27px 20px; background: #0b1220; color: #aeb9c8; font-size: 12p
     const term = search.value.trim().toLocaleLowerCase('pt-BR');
     const selectedModel = model.value;
     const [minPrice, maxPrice] = price.value ? price.value.split('-').map(Number) : [0, Infinity];
+    const orderedCards = [...cards];
+
+    if (sortOrder.value === 'price-asc') {
+      orderedCards.sort((a, b) => getPrice(a) - getPrice(b) || originalPosition.get(a) - originalPosition.get(b));
+    } else if (sortOrder.value === 'price-desc') {
+      orderedCards.sort((a, b) => getPrice(b) - getPrice(a) || originalPosition.get(a) - originalPosition.get(b));
+    }
+
+    productList.append(...orderedCards);
     let visible = 0;
 
-    cards.forEach(card => {
+    orderedCards.forEach(card => {
       const name = card.querySelector('h2')?.textContent.trim() || '';
       const text = card.textContent.toLocaleLowerCase('pt-BR');
-      const rawPrice = card.querySelector('.price')?.textContent || '';
-      const numericPrice = Number(rawPrice.replace(/[^0-9]/g, ''));
+      const numericPrice = getPrice(card);
       const matches = (!term || text.includes(term))
         && (!selectedModel || name === selectedModel)
         && numericPrice >= minPrice
@@ -327,9 +365,23 @@ footer { padding: 27px 20px; background: #0b1220; color: #aeb9c8; font-size: 12p
     empty.style.display = visible ? 'none' : 'block';
   }
 
+  function getPrice(card) {
+    const rawPrice = card.querySelector('.price')?.textContent || '';
+    return Number(rawPrice.replace(/[^0-9]/g, ''));
+  }
+
   search.addEventListener('input', filterProducts);
   model.addEventListener('change', filterProducts);
   price.addEventListener('change', filterProducts);
+  sortOrder.addEventListener('change', filterProducts);
+  clearFilters.addEventListener('click', () => {
+    search.value = '';
+    model.value = '';
+    price.value = '';
+    sortOrder.value = 'original';
+    filterProducts();
+    search.focus();
+  });
   filterProducts();
 })();
 </script>
